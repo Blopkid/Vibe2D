@@ -1,6 +1,6 @@
 # Vibe2D
 
-**Vibe2D** is a fork of Pencil2D vibecoded on Linux Fedora, created specifically for personal use.
+**Vibe2D** is a fork of Pencil2D vibecoded on Linux Fedora, created specifically for my personal use, but I don't trust my own pc to keep it (god knows when a HDD can fail).
 
 Anyone who can compile it is free to do so—there is complete freedom to build, modify, and experiment with it.
 
