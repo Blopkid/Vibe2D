@@ -1,75 +1,23 @@
-# Contributor Covenant Code of Conduct
+# Code of Conduct
 
-## Our Pledge
+## Purpose and Disclaimer
 
-In the interest of fostering an open and welcoming environment, we as
-contributors and maintainers pledge to making participation in our project and
-our community a harassment-free experience for everyone, regardless of age, body
-size, disability, ethnicity, gender identity and expression, level of experience,
-education, socio-economic status, nationality, personal appearance, race,
-religion, or sexual identity and orientation.
+This repository is a fork maintained to fix bugs, address technical issues, and receive suggestions. There is no special community managed here, nor any moderation team.
 
-## Our Standards
+Using this fork, its code, or participating in its public spaces is entirely an individual responsibility.
 
-Examples of behavior that contributes to creating a positive environment
-include:
+## Scope and Participation
 
-* Using welcoming and inclusive language
-* Being respectful of differing viewpoints and experiences
-* Gracefully accepting constructive criticism
-* Focusing on what is best for the community
-* Showing empathy towards other community members
+- This space functions strictly as a technical suggestion box and issue tracker.
+- Contributions, bug reports, and suggestions should remain focused on the software and its functionality.
+- Interaction with other users is at your own discretion.
 
-Examples of unacceptable behavior by participants include:
+## Maintainer Responsibilities
 
-* The use of sexualized language or imagery and unwelcome sexual attention or
-  advances
-* Trolling, insulting/derogatory comments, and personal or political attacks
-* Public or private harassment
-* Publishing others' private information, such as a physical or electronic
-  address, without explicit permission
-* Other conduct which could reasonably be considered inappropriate in a
-  professional setting
-
-## Our Responsibilities
-
-Project maintainers are responsible for clarifying the standards of acceptable
-behavior and are expected to take appropriate and fair corrective action in
-response to any instances of unacceptable behavior.
-
-Project maintainers have the right and responsibility to remove, edit, or
-reject comments, commits, code, wiki edits, issues, and other contributions
-that are not aligned to this Code of Conduct, or to ban temporarily or
-permanently any contributor for other behaviors that they deem inappropriate,
-threatening, offensive, or harmful.
-
-## Scope
-
-This Code of Conduct applies both within project spaces and in public spaces
-when an individual is representing the project or its community, or is utilizing
-official project communication channels including, but not limited to: forums,
-social media, and news sites. Examples of representing a project or community
-include using an official project e-mail address, posting via an official social
-media account, or acting as an appointed representative at an online or offline
-event. Representation of a project may be further defined and clarified by
-project maintainers.
+- The maintainer's sole focus is working on bug fixes, technical improvements, and reviewing suggestions when time permits.
+- The maintainer is **not responsible** for the actions, comments, or misconduct of any third party or community member.
+- The maintainer will **not mediate disputes, moderate personal conflicts, or intercede on anyone's behalf**.
 
 ## Enforcement
 
-Instances of abusive, harassing, or otherwise unacceptable behavior may be
-reported by contacting the project team at `pencil2danimation@gmail.com`. All
-complaints will be reviewed and investigated and will result in a response that
-is deemed necessary and appropriate to the circumstances. The project team is
-obligated to maintain confidentiality with regard to the reporter of an incident.
-Further details of specific enforcement policies may be posted separately.
-
-Project maintainers who do not follow or enforce the Code of Conduct in good
-faith may face temporary or permanent repercussions as determined by other
-members of the project's leadership.
-
-## Attribution
-
-This Code of Conduct is adapted from the [Contributor Covenant][homepage], version 1.4,
-available at https://www.contributor-covenant.org/version/1/4/code-of-conduct.html
-
-[homepage]: https://www.contributor-covenant.org
+Because there is no active community moderation, issues between individuals must be resolved between them. However, the maintainer reserves the right to remove spam, off-topic content, or anything that directly disrupts the technical workflow of the repository (such as bug reports or pull requests).
