@@ -13,3 +13,6 @@ Anyone who can compile it is free to do so—there is complete freedom to build,
 
 - Maintained primarily as a personal fork rather than a multi-platform release.
 - Bug fixes, changes, and workflow adjustments happen as needed for personal use.
+
+## Other Repos used to build this:
+ ** Gimp icon themes**: https://github.com/draekko-rand/gimp-icon-themes
