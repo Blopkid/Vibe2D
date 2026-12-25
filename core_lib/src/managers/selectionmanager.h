@@ -24,10 +24,21 @@ GNU General Public License for more details.
 
 #include <QPointF>
 #include <QRectF>
+#include <QPainterPath>
 #include <QPolygonF>
 #include <QTransform>
 
 class Editor;
+
+/** @brief Shape used to define a selection region. RECTANGLE is the classic behaviour. */
+enum class SelectionShape
+{
+    RECTANGLE,
+    FREEHAND,   // lasso drawn with the mouse
+    CIRCLE,     // ellipse inscribed in the dragged box
+    MAGNETIC,   // lasso that snaps to the nearest edge of the bitmap
+    WAND,       // flood fill of similar colour under the click
+};
 
 /**
  * @brief The SelectionManager class acts as the "Brain" of the selection system.
@@ -110,6 +121,16 @@ public:
 
     void setTransformAnchor(const QPointF& point);
 
+    /** @brief Optional region inside mySelectionRect() (original, untransformed coordinates).
+     *  Empty path means the selection is the whole rectangle. */
+    void setSelectionPath(const QPainterPath& path);
+    const QPainterPath& selectionPath() const { return mSelectionPath; }
+    bool hasSelectionPath() const { return !mSelectionPath.isEmpty(); }
+
+    /** @brief Region where bitmap drawing is allowed, in canvas coordinates (including any
+     *  pending move/scale/rotate). Empty when nothing is selected, so drawing is unrestricted. */
+    QPainterPath drawingClipPath() const;
+
     const QRectF& mySelectionRect() const { return mOriginalRect; }
     const qreal& myRotation() const { return mRotatedAngle; }
     const qreal& myScaleX() const { return mScaleX; }
@@ -172,6 +193,7 @@ private:
     bool mLockAxis = false;
     QPolygonF mSelectionPolygon;
     QRectF mOriginalRect;
+    QPainterPath mSelectionPath;
 
     qreal mScaleX;
     qreal mScaleY;

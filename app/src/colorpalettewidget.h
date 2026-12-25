@@ -18,7 +18,7 @@ GNU General Public License for more details.
 #ifndef COLOR_PALETTE_WIDGET_H
 #define COLOR_PALETTE_WIDGET_H
 
-#include "basedockwidget.h"
+#include "basedocker.h"
 
 class QToolButton;
 class QListWidget;
@@ -35,7 +35,7 @@ namespace Ui
     class ColorPalette;
 }
 
-class ColorPaletteWidget : public BaseDockWidget
+class ColorPaletteWidget : public BaseDocker
 {
     Q_OBJECT
 

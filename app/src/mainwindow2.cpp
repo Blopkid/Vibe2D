@@ -80,6 +80,7 @@ GNU General Public License for more details.
 #include "theme.h"
 #include "timeline.h"
 #include "layerpanel.h"
+#include "brushpresetsdocker.h"
 #include "toolbox.h"
 #include "onionskinwidget.h"
 #include "pegbaralignmentdialog.h"
@@ -94,6 +95,7 @@ GNU General Public License for more details.
 #include "layeropacitydialog.h"
 #include "recentfilemenu.h"
 #include "shortcutfilter.h"
+#include "selecttool.h"
 #include "app_util.h"
 #include "presetdialog.h"
 #include "createnewdocumentdialog.h"
@@ -223,7 +225,7 @@ MainWindow2::MainWindow2(QWidget* parent) :
     mCommands = new ActionCommands(this);
     mCommands->setCore(mEditor);
 
-    createDockWidgets();
+    createDockers();
     createMenus();
     setupKeyboardShortcuts();
 
@@ -254,13 +256,16 @@ MainWindow2::~MainWindow2()
     delete ui;
 }
 
-void MainWindow2::createDockWidgets()
+void MainWindow2::createDockers()
 {
     mTimeLine = new TimeLine(this);
     mTimeLine->setObjectName("TimeLine");
 
     mLayerPanel = new LayerPanel(this);
     mLayerPanel->setObjectName("LayerPanel");
+
+    mBrushPresets = new BrushPresetsDocker(this);
+    mBrushPresets->setObjectName("Brush Presets");
 
     mColorBox = new ColorBox(this);
     mColorBox->setToolTip(tr("color palette:<br>use <b>(C)</b><br>toggle at cursor"));
@@ -280,10 +285,10 @@ void MainWindow2::createDockWidgets()
     mToolOptions = new ToolOptionWidget(this);
     mToolOptions->setObjectName("ToolOption");
 
-    mToolBox = new ToolBoxDockWidget(this);
+    mToolBox = new ToolBoxDocker(this);
     mToolBox->setObjectName("ToolBox");
 
-    mDockWidgets
+    mDockers
         << mTimeLine
         << mColorBox
         << mColorInspector
@@ -291,12 +296,13 @@ void MainWindow2::createDockWidgets()
         << mOnionSkinWidget
         << mToolOptions
         << mToolBox
-        << mLayerPanel;
+        << mLayerPanel
+        << mBrushPresets;
 
     mStartIcon = QIcon(":icons/controls/play.png");
     mStopIcon = QIcon(":icons/controls/stop.png");
 
-    for (BaseDockWidget* pWidget : mDockWidgets)
+    for (BaseDocker* pWidget : mDockers)
     {
         pWidget->setAllowedAreas(Qt::AllDockWidgetAreas);
         pWidget->setFeatures(QDockWidget::DockWidgetFeature::DockWidgetClosable |
@@ -306,7 +312,7 @@ void MainWindow2::createDockWidgets()
 
         pWidget->setEditor(mEditor);
         pWidget->initUI();
-        qDebug() << "Init Dock widget: " << pWidget->objectName();
+        qDebug() << "Init Docker: " << pWidget->objectName();
     }
 
     addDockWidget(Qt::RightDockWidgetArea, mColorBox);
@@ -317,6 +323,7 @@ void MainWindow2::createDockWidgets()
     addDockWidget(Qt::LeftDockWidgetArea, mOnionSkinWidget);
     addDockWidget(Qt::BottomDockWidgetArea, mTimeLine);
     addDockWidget(Qt::RightDockWidgetArea, mLayerPanel);
+    addDockWidget(Qt::LeftDockWidgetArea, mBrushPresets);
     setDockNestingEnabled(true);
 
     /*
@@ -336,7 +343,7 @@ void MainWindow2::createDockWidgets()
     makeConnections(mEditor, mToolOptions);
     makeConnections(mEditor, ui->statusBar);
 
-    for (BaseDockWidget* w : mDockWidgets)
+    for (BaseDocker* w : mDockers)
     {
         if (w->isFloating()) {
             w->show();
@@ -548,9 +555,19 @@ void MainWindow2::createMenus()
     toolsActionGroup->addAction(ui->actionEraser);
     toolsActionGroup->addAction(ui->actionResetToolsDefault);
 
+    // Tool actions are not placed in any menu or toolbar, so Qt would never activate their
+    // shortcuts. Attach them to the window so their keyboard shortcuts work.
+    for (QAction* toolAction : toolsActionGroup->actions()) {
+        addAction(toolAction);
+    }
+
     connect(toolsActionGroup, &QActionGroup::triggered, this, [&](QAction* action) {
         if (action == ui->actionMove) mToolBox->setActiveTool(MOVE);
-        else if (action == ui->actionSelect) mToolBox->setActiveTool(SELECT);
+        else if (action == ui->actionSelect) {
+            // Plain Select always means rectangle; lasso is only reached through its own shortcut
+            static_cast<SelectTool*>(mEditor->tools()->getTool(SELECT))->setSelectionShape(SelectionShape::RECTANGLE);
+            mToolBox->setActiveTool(SELECT);
+        }
         else if (action == ui->actionBrush) mToolBox->setActiveTool(BRUSH);
         else if (action == ui->actionPolyline) mToolBox->setActiveTool(POLYLINE);
         else if (action == ui->actionSmudge) mToolBox->setActiveTool(SMUDGE);
@@ -579,7 +596,8 @@ void MainWindow2::createMenus()
         mTimeLine->toggleViewAction(),
         mColorInspector->toggleViewAction(),
         mOnionSkinWidget->toggleViewAction(),
-        mLayerPanel->toggleViewAction()
+        mLayerPanel->toggleViewAction(),
+        mBrushPresets->toggleViewAction()
     };
     std::sort(dockActions.begin(), dockActions.end(), [](const QAction* a, const QAction* b)
     {
@@ -1285,7 +1303,7 @@ void MainWindow2::lockWidgets(bool shouldLock)
            QDockWidget::DockWidgetFeature::DockWidgetMovable |
            QDockWidget::DockWidgetFeature::DockWidgetFloatable);
 
-    for (BaseDockWidget* d : mDockWidgets)
+    for (BaseDocker* d : mDockers)
     {
         d->setFeatures(feat);
         d->lock(shouldLock);
@@ -1348,14 +1366,14 @@ void MainWindow2::resetAndDockAllSubWidgets()
     {
         restoreState(defaultState);
         // Make sure every dock is visible, even if the saved layout had some hidden.
-        for (BaseDockWidget* dock : mDockWidgets)
+        for (BaseDocker* dock : mDockers)
         {
             dock->show();
         }
         return;
     }
 
-    for (BaseDockWidget* dock : mDockWidgets)
+    for (BaseDocker* dock : mDockers)
     {
         dock->setFloating(false);
         dock->raise();
@@ -1370,6 +1388,7 @@ void MainWindow2::resetAndDockAllSubWidgets()
     addDockWidget(Qt::LeftDockWidgetArea, mOnionSkinWidget);
     addDockWidget(Qt::BottomDockWidgetArea, mTimeLine);
     addDockWidget(Qt::RightDockWidgetArea, mLayerPanel);
+    addDockWidget(Qt::LeftDockWidgetArea, mBrushPresets);
 }
 
 void MainWindow2::newObject()
@@ -1673,6 +1692,28 @@ void MainWindow2::setupKeyboardShortcuts()
     ui->actionEraser->setShortcut(cmdKeySeq(CMD_TOOL_ERASER));
     ui->actionResetToolsDefault->setShortcut(cmdKeySeq(CMD_RESET_ALL_TOOLS));
 
+    // Selection sub-tools: hidden actions that only carry a keyboard shortcut.
+    // They are children of this window, so clearKeyboardShortcuts() resets them too.
+    auto selectShapeAction = [this, &cmdKeySeq](const char* objName, const QString& text, SelectionShape shape, const char* cmd) {
+        QAction* action = findChild<QAction*>(objName);
+        if (action == nullptr) {
+            action = new QAction(text, this);
+            action->setObjectName(objName);
+            addAction(action);
+            connect(action, &QAction::triggered, this, [this, shape] {
+                if (ui->scribbleArea->isMouseInUse()) { return; }
+                mToolBox->setActiveTool(SELECT);
+                static_cast<SelectTool*>(mEditor->tools()->getTool(SELECT))->setSelectionShape(shape);
+            });
+        }
+        action->setShortcut(cmdKeySeq(cmd));
+    };
+    selectShapeAction("actionSelectRectangle", tr("Select Rectangle"), SelectionShape::RECTANGLE, CMD_TOOL_SELECT_RECTANGLE);
+    selectShapeAction("actionSelectFreehand", tr("Select Freehand"), SelectionShape::FREEHAND, CMD_TOOL_SELECT_FREEHAND);
+    selectShapeAction("actionSelectCircle", tr("Select Circle"), SelectionShape::CIRCLE, CMD_TOOL_SELECT_CIRCLE);
+    selectShapeAction("actionSelectMagnetic", tr("Select Magnetic Lasso"), SelectionShape::MAGNETIC, CMD_TOOL_SELECT_MAGNETIC);
+    selectShapeAction("actionSelectWand", tr("Select Magic Wand"), SelectionShape::WAND, CMD_TOOL_SELECT_WAND);
+
     ui->actionMove->installEventFilter(shortcutFilter);
     ui->actionMove->installEventFilter(shortcutFilter);
     ui->actionSelect->installEventFilter(shortcutFilter);
@@ -1802,7 +1843,7 @@ void MainWindow2::makeConnections(Editor* editor, ColorInspector* colorInspector
 void MainWindow2::makeConnections(Editor* editor, ScribbleArea* scribbleArea)
 {
     connect(editor->tools(), &ToolManager::toolChanged, scribbleArea, &ScribbleArea::updateToolCursor);
-    connect(editor->tools(), &ToolManager::toolChanged, mToolBox, &ToolBoxDockWidget::setActiveTool);
+    connect(editor->tools(), &ToolManager::toolChanged, mToolBox, &ToolBoxDocker::setActiveTool);
 
     connect(scribbleArea, &ScribbleArea::requestFocus, this, &MainWindow2::onFocusRequested);
 

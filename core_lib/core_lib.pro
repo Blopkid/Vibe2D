@@ -34,6 +34,8 @@ HEADERS +=  \
     src/graphics/bitmap/tile.h \
     src/graphics/bitmap/tiledbuffer.h \
     src/graphics/bitmap/brushtexture.h \
+    src/graphics/bitmap/brushtiplibrary.h \
+    src/graphics/bitmap/apngreader.h \
     src/graphics/vector/bezierarea.h \
     src/graphics/vector/beziercurve.h \
     src/graphics/vector/colorref.h \
@@ -135,6 +137,8 @@ SOURCES +=  src/graphics/bitmap/bitmapimage.cpp \
     src/graphics/bitmap/tile.cpp \
     src/graphics/bitmap/tiledbuffer.cpp \
     src/graphics/bitmap/brushtexture.cpp \
+    src/graphics/bitmap/brushtiplibrary.cpp \
+    src/graphics/bitmap/apngreader.cpp \
     src/graphics/vector/bezierarea.cpp \
     src/graphics/vector/beziercurve.cpp \
     src/graphics/vector/colorref.cpp \

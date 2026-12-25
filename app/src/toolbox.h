@@ -18,7 +18,7 @@ GNU General Public License for more details.
 #define TOOLBOXDOCKWIDGET_H
 
 #include "pencildef.h"
-#include "basedockwidget.h"
+#include "basedocker.h"
 
 #include "toolboxwidget.h"
 
@@ -31,13 +31,13 @@ class ToolOptionWidget;
 class Editor;
 class FlowLayout;
 
-class ToolBoxDockWidget : public BaseDockWidget
+class ToolBoxDocker : public BaseDocker
 {
     Q_OBJECT
 
 public:
-    ToolBoxDockWidget(QWidget* parent);
-    ~ToolBoxDockWidget() override;
+    ToolBoxDocker(QWidget* parent);
+    ~ToolBoxDocker() override;
 
     void initUI() override;
     void updateUI() override;

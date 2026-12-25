@@ -16,11 +16,11 @@ GNU General Public License for more details.
 #ifndef COLORBOX_H
 #define COLORBOX_H
 
-#include "basedockwidget.h"
+#include "basedocker.h"
 
 class ColorWheel;
 
-class ColorBox : public BaseDockWidget
+class ColorBox : public BaseDocker
 {
     Q_OBJECT
 

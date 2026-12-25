@@ -704,6 +704,11 @@ QDomElement Layer::createBaseDomElement(QDomDocument& doc) const
     layerTag.setAttribute("parentId", parentId());
     layerTag.setAttribute("expanded", expanded());
     layerTag.setAttribute("blendMode", static_cast<int>(mBlendMode));
+    // Only written when the user picked a color, so older readers and default layers are unaffected.
+    if (mTrackColor.isValid())
+    {
+        layerTag.setAttribute("trackColor", mTrackColor.name(QColor::HexRgb));
+    }
     return layerTag;
 }
 
@@ -727,4 +732,6 @@ void Layer::loadBaseDomElement(const QDomElement& elem)
     // Files written before blend modes existed have no attribute: default to Normal.
     const int mode = elem.attribute("blendMode", "0").toInt();
     setBlendMode((mode >= 0 && mode < BLEND_MODE_COUNT) ? static_cast<BlendMode>(mode) : BLEND_NORMAL);
+    // Files written before track colors existed have no attribute: keep the default color.
+    setTrackColor(QColor(elem.attribute("trackColor")));
 }

@@ -93,6 +93,11 @@ public:
     void clear(QRect rectangle);
     void clear(QRectF rectangle) { clear(rectangle.toRect()); }
 
+    /** @brief Clears pixels inside @p path. @p path is in canvas coordinates. */
+    void clearPath(const QPainterPath& path);
+    /** @brief Clears pixels outside @p path, keeping only the inside. @p path is in canvas coordinates. */
+    void keepOnlyPath(const QPainterPath& path);
+
     static bool floodFill(BitmapImage** replaceImage, const BitmapImage* targetImage, const QRect& cameraRect, const QPoint& point, const QRgb& fillColor, int tolerance, const int expandValue);
     static bool* floodFillPoints(const BitmapImage* targetImage,
                                 const QRect& searchBounds,

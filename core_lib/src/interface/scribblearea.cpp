@@ -1084,7 +1084,7 @@ void ScribbleArea::paintSelectionVisuals(QPainter &painter)
 
     QRectF currentSelectionRect = selectMan->mySelectionRect();
 
-    TransformParameters params = { currentSelectionRect, editor()->view()->getView(), selectMan->selectionTransform() };
+    TransformParameters params = { currentSelectionRect, editor()->view()->getView(), selectMan->selectionTransform(), selectMan->selectionPath() };
 
     mSelectionPainter.paint(painter,
                             object,
@@ -1150,7 +1150,7 @@ void ScribbleArea::prepCanvas(int frame)
     ViewManager* vm = mEditor->view();
     SelectionManager* sm = mEditor->select();
     mCanvasPainter.setViewTransform(vm->getView(), vm->getViewInverse());
-    mCanvasPainter.setTransformedSelection(sm->mySelectionRect().toRect(), sm->selectionTransform());
+    mCanvasPainter.setTransformedSelection(sm->mySelectionRect().toRect(), sm->selectionTransform(), sm->selectionPath());
 
     mCanvasPainter.setPaintSettings(object, mEditor->layers()->currentLayerIndex(), frame, &mTiledBuffer);
 }
@@ -1184,8 +1184,18 @@ void ScribbleArea::setGaussianGradient(QGradient &gradient, QColor color, qreal 
     gradient.setColorAt(1.0 - (offset / 100.0), QColor(r, g, b, mainColorAlpha - alphaAdded));
 }
 
+void ScribbleArea::syncTiledBufferClip()
+{
+    // Strokes on a bitmap layer never leave the selection. Other layer types don't use the buffer.
+    if (mEditor == nullptr) { mTiledBuffer.setClipPath(QPainterPath()); return; }
+    Layer* layer = mEditor->layers()->currentLayer();
+    const bool bitmapLayer = layer != nullptr && layer->type() == Layer::BITMAP;
+    mTiledBuffer.setClipPath(bitmapLayer ? mEditor->select()->drawingClipPath() : QPainterPath());
+}
+
 void ScribbleArea::drawPath(QPainterPath path, QPen pen, QBrush brush, QPainter::CompositionMode cm)
 {
+    syncTiledBufferClip();
     mTiledBuffer.drawPath(mEditor->view()->mapScreenToCanvas(path), pen, brush, cm, mPrefs->isOn(SETTING::ANTIALIAS));
 }
 
@@ -1196,6 +1206,7 @@ void ScribbleArea::drawPencil(QPointF thePoint, qreal brushWidth, qreal fixedBru
 
 void ScribbleArea::drawDab(const StrokeDab& dab, const QColor& fillColor)
 {
+    syncTiledBufferClip();
     // The dab deposits its flow load scaled by the stroke opacity ceiling.
     const qreal alpha = qBound(0.0, dab.opacity * dab.flow, 1.0);
 
@@ -1244,6 +1255,7 @@ void ScribbleArea::drawBrush(QPointF thePoint, qreal brushWidth, qreal mOffset, 
 
 void ScribbleArea::drawPolyline(QPainterPath path, QPen pen, bool useAA)
 {
+    syncTiledBufferClip();
     BlitRect blitRect;
 
     // In order to clear what was previously dirty, we need to include the previous buffer bound
@@ -1314,6 +1326,7 @@ void ScribbleArea::prepOverlays(int frame)
 
 void ScribbleArea::blurBrush(BitmapImage *bmiSource_, QPointF srcPoint_, QPointF thePoint_, qreal brushWidth_, qreal mOffset_, qreal opacity_)
 {
+    syncTiledBufferClip();
     QRadialGradient radialGrad(thePoint_, 0.5 * brushWidth_);
     setGaussianGradient(radialGrad, QColor(255, 255, 255, 127), opacity_, mOffset_);
 
@@ -1331,6 +1344,7 @@ void ScribbleArea::blurBrush(BitmapImage *bmiSource_, QPointF srcPoint_, QPointF
 
 void ScribbleArea::liquifyBrush(BitmapImage *bmiSource_, QPointF srcPoint_, QPointF thePoint_, qreal brushWidth_, qreal mOffset_, qreal opacity_)
 {
+    syncTiledBufferClip();
     QPointF delta = (thePoint_ - srcPoint_); // increment vector
     QRectF trgRect(thePoint_.x() - 0.5 * brushWidth_, thePoint_.y() - 0.5 * brushWidth_, brushWidth_, brushWidth_);
 
@@ -1409,10 +1423,21 @@ void ScribbleArea::applyTransformedSelection()
             handleDrawingOnEmptyFrame();
             BitmapImage* bitmapImage = currentBitmapImage(layer);
             if (bitmapImage == nullptr) { return; }
-            BitmapImage transformedImage = bitmapImage->transformed(selectMan->mySelectionRect().toRect(), selectMan->selectionTransform(), useAA);
-
-
-            bitmapImage->clear(selectMan->mySelectionRect());
+            const QRect srcRect = selectMan->mySelectionRect().toRect();
+            BitmapImage transformedImage;
+            if (selectMan->hasSelectionPath())
+            {
+                // Lasso/shape selection: only the pixels inside the region are lifted
+                BitmapImage lifted = bitmapImage->copy(srcRect);
+                lifted.keepOnlyPath(selectMan->selectionPath());
+                transformedImage = lifted.transformed(srcRect, selectMan->selectionTransform(), useAA);
+                bitmapImage->clearPath(selectMan->selectionPath());
+            }
+            else
+            {
+                transformedImage = bitmapImage->transformed(srcRect, selectMan->selectionTransform(), useAA);
+                bitmapImage->clear(selectMan->mySelectionRect());
+            }
             bitmapImage->paste(&transformedImage, QPainter::CompositionMode_SourceOver);
         }
         else if (layer->type() == Layer::VECTOR)
@@ -1532,20 +1557,22 @@ void ScribbleArea::deleteSelection()
             BitmapImage* bitmapImage = currentBitmapImage(layer);
             Q_CHECK_PTR(bitmapImage);
 
-            // mySelectionRect() is the untransformed rect. If the selection was moved/scaled
-            // but not yet committed, the content is displayed at the transformed location,
-            // so we must delete there instead of at the original rect.
-            QRectF deleteRect = selectMan->mySelectionRect();
-            if (!selectMan->selectionTransform().isIdentity())
+            // The pixels of the selection still sit in the bitmap at their original place
+            // (a pending move/scale/rotate is only drawn as a preview over them), so deleting
+            // means clearing the original region. Committing the transform first would paste
+            // the moved pixels, and clearing the transformed bounding box would also erase
+            // neighbouring pixels for rotated or scaled selections.
+            if (selectMan->hasSelectionPath())
             {
-                deleteRect = selectMan->selectionTransform().mapRect(deleteRect);
-                // Commit the pending transform so the pixels sit at the displayed location.
-                applyTransformedSelection();
-                selectMan->resetSelectionProperties();
-                mOriginalPolygonF = QPolygonF();
+                bitmapImage->clearPath(selectMan->selectionPath());
+            }
+            else
+            {
+                bitmapImage->clear(selectMan->mySelectionRect());
             }
 
-            bitmapImage->clear(deleteRect.toRect());
+            selectMan->resetSelectionProperties();
+            mOriginalPolygonF = QPolygonF();
         }
         mEditor->setModified(mEditor->currentLayerIndex(), mEditor->currentFrame());
     }

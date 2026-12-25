@@ -100,6 +100,15 @@ struct StrokeParameters
     /// Texture strength in percent (0 = no effect, 100 = full texture).
     qreal textureStrength = 100.0;
 
+    /// Rotation of the texture tip in degrees (Stamp mode only).
+    qreal textureRotation = 0.0;
+
+    /// Random rotation per dab in percent (0..100). 100 spreads the angle over a half turn either way.
+    qreal textureRandomness = 0.0;
+
+    /// When true, the tip is also rotated to the direction of the stroke.
+    bool textureFollowDirection = false;
+
     /// Texture to apply. Null means no texture, even if the style asks for one.
     /// Not owned: the caller must keep it alive while the dabs are drawn.
     const BrushTexture* texture = nullptr;
@@ -122,6 +131,10 @@ struct StrokeDab
     TextureMode textureMode = TextureMode::Off;
     qreal textureScale = 100.0;     ///< Percent, see StrokeParameters::textureScale
     qreal textureStrength = 100.0;  ///< Percent, see StrokeParameters::textureStrength
+    qreal textureRotation = 0.0;    ///< Degrees, see StrokeParameters::textureRotation
+    qreal textureRandomness = 0.0;  ///< Percent, see StrokeParameters::textureRandomness
+    bool textureFollowDirection = false;  ///< See StrokeParameters::textureFollowDirection
+    qreal directionAngle = 0.0;     ///< Degrees, direction of the stroke segment this dab belongs to
     const BrushTexture* texture = nullptr;
 };
 

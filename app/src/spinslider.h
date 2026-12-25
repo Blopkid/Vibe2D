@@ -21,6 +21,7 @@ GNU General Public License for more details.
 
 #include <QWidget>
 
+class QGridLayout;
 class QLabel;
 class QSlider;
 class QStyle;
@@ -44,6 +45,9 @@ public:
     };
     SpinSlider(QWidget* parent = nullptr);
     void init(QString text, GROWTH_TYPE, qreal min, qreal max);
+
+    // Places a widget (e.g. a toggle) on the title row, right-aligned, next to the label.
+    void addHeaderWidget(QWidget* widget);
     void setValue(qreal);
     void setPixelPos(qreal min, qreal max, int val, int space, bool upsideDown);
     void setExponent(const qreal);
@@ -65,6 +69,7 @@ private:
     qreal mExp = 2.0;
     QString mText = "";
     QLabel* mLabel = nullptr;
+    QGridLayout* mGridLayout = nullptr;
 
     GROWTH_TYPE mGrowthType = LINEAR;
 };

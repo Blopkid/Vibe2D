@@ -56,10 +56,19 @@ void SpinSlider::init(QString text, GROWTH_TYPE type, qreal min, qreal max)
     layout->addWidget(mLabel, 0, 0, 1, 1);
     layout->addWidget(mSlider, 1, 0, 1, 2);
 
+    mGridLayout = layout;
     setLayout(layout);
     setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Fixed);
 
     connect(mSlider, &QSlider::valueChanged, this, &SpinSlider::onSliderValueChanged);
+}
+
+void SpinSlider::addHeaderWidget(QWidget* widget)
+{
+    if (!mGridLayout) { return; }
+    mGridLayout->addWidget(widget, 0, 1, 1, 1, Qt::AlignRight | Qt::AlignVCenter);
+    // Reparenting hides a widget; show it again so the toggle appears on the title row.
+    widget->show();
 }
 
 void SpinSlider::setRange(qreal min, qreal max)

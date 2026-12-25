@@ -170,6 +170,9 @@ public:
     void blurBrush(BitmapImage *bmiSource_, QPointF srcPoint_, QPointF thePoint_, qreal brushWidth_, qreal offset_, qreal opacity_);
     void liquifyBrush(BitmapImage *bmiSource_, QPointF srcPoint_, QPointF thePoint_, qreal brushWidth_, qreal offset_, qreal opacity_);
 
+    /** Restricts the stroke buffer to the current selection when drawing on a bitmap layer. */
+    void syncTiledBufferClip();
+
     void paintBitmapBuffer();
     void clearDrawingBuffer();
     void setGaussianGradient(QGradient &gradient, QColor color, qreal opacity, qreal offset);

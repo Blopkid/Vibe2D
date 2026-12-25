@@ -68,6 +68,7 @@
         <file>icons/general/cursor-pen.svg</file>
         <file>icons/general/cursor-brush.svg</file>
         <file>icons/general/cursor-pencil.svg</file>
+        <file>icons/general/pressure.svg</file>
         <file>icons/general/cursor-smudge-liquify.svg</file>
         <file>icons/themes/playful/display/overlay-golden-ratio.png</file>
         <file>icons/themes/playful/display/overlay-safe.png</file>
@@ -101,6 +102,19 @@
         <file>icons/themes/playful/window/window-float-button-normal-darkm.png</file>
         <file>icons/themes/playful/window/window-float-button-normal.png</file>
         <file>icons/themes/playful/window/window-close-button-normal.png</file>
+        <file>brush_tips/03 Square.png</file>
+        <file>brush_tips/04 Diamond.png</file>
+        <file>brush_tips/05 Triangle.png</file>
+        <file>brush_tips/06 Star.png</file>
+        <file>brush_tips/07 Plus.png</file>
+        <file>brush_tips/08 Crescent.png</file>
+        <file>brush_tips/09 Ring.png</file>
+        <file>brush_tips/10 Three Dots.png</file>
+        <file>brush_tips/11 Brush Stroke.png</file>
+        <file>brush_tips/12 Crayon.png</file>
+        <file>brush_tips/13 Splatter.png</file>
+        <file>brush_tips/14 Chalk.png</file>
+        <file>brush_tips/15 Ink Wash.png</file>
     </qresource>
     <qresource prefix="/app">
         <file>vibe2d_quick_guide.pdf</file>

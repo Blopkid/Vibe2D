@@ -18,6 +18,7 @@ GNU General Public License for more details.
 #define SelectionPainter_H
 
 #include <QRectF>
+#include <QPainterPath>
 #include <QPolygonF>
 #include <QTransform>
 
@@ -32,6 +33,9 @@ struct TransformParameters
 
     QTransform viewTransform;
     QTransform selectionTransform;
+
+    /// Optional region inside originalSelectionRectF (original coordinates). Empty = rectangle.
+    QPainterPath originalSelectionPath;
 };
 
 class SelectionPainter

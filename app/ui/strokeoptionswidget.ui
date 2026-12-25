@@ -66,16 +66,6 @@
     </layout>
    </item>
    <item>
-    <widget class="QCheckBox" name="usePressureBox">
-     <property name="toolTip">
-      <string>Vary strokes based on pressure when drawing on a tablet</string>
-     </property>
-     <property name="text">
-      <string comment="Tool options">Size Pressure</string>
-     </property>
-    </widget>
-   </item>
-   <item>
     <widget class="QFrame" name="separatorSize">
      <property name="frameShape">
       <enum>QFrame::Shape::HLine</enum>
@@ -120,16 +110,6 @@
       </widget>
      </item>
     </layout>
-   </item>
-   <item>
-    <widget class="QCheckBox" name="enginePressureOpacityBox">
-     <property name="toolTip">
-      <string>Lower the dab opacity when drawing with less pressure</string>
-     </property>
-     <property name="text">
-      <string>Opacity Pressure</string>
-     </property>
-    </widget>
    </item>
    <item>
     <widget class="QFrame" name="separatorOpacity">
@@ -178,16 +158,6 @@
     </layout>
    </item>
    <item>
-    <widget class="QCheckBox" name="engineAlwaysFeatherBox">
-     <property name="toolTip">
-      <string>Always draw with feather, regardless of the Use Feather option</string>
-     </property>
-     <property name="text">
-      <string>Hardness Pressure</string>
-     </property>
-    </widget>
-   </item>
-   <item>
     <widget class="QFrame" name="separatorHardness">
      <property name="frameShape">
       <enum>QFrame::Shape::HLine</enum>
@@ -232,16 +202,6 @@
       </widget>
      </item>
     </layout>
-   </item>
-   <item>
-    <widget class="QCheckBox" name="spacingPressureBox">
-     <property name="toolTip">
-      <string>Scale the spacing between dabs by pressure</string>
-     </property>
-     <property name="text">
-      <string>Spacing Pressure</string>
-     </property>
-    </widget>
    </item>
    <item>
     <widget class="QFrame" name="separatorSpacing">
@@ -373,6 +333,26 @@
     </layout>
    </item>
   </layout>
+  <widget class="QCheckBox" name="usePressureBox">
+   <property name="toolTip">
+    <string>Vary strokes based on pressure when drawing on a tablet</string>
+   </property>
+  </widget>
+  <widget class="QCheckBox" name="enginePressureOpacityBox">
+   <property name="toolTip">
+    <string>Lower the dab opacity when drawing with less pressure</string>
+   </property>
+  </widget>
+  <widget class="QCheckBox" name="engineAlwaysFeatherBox">
+   <property name="toolTip">
+    <string>Always draw with feather, regardless of the Use Feather option</string>
+   </property>
+  </widget>
+  <widget class="QCheckBox" name="spacingPressureBox">
+   <property name="toolTip">
+    <string>Scale the spacing between dabs by pressure</string>
+   </property>
+  </widget>
  </widget>
  <customwidgets>
   <customwidget>

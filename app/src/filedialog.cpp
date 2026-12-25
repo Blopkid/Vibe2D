@@ -22,6 +22,7 @@ GNU General Public License for more details.
 #include <QFileDialog>
 
 #include "fileformat.h"
+#include "styledfiledialog.h"
 #include "pencildef.h"
 
 
@@ -31,7 +32,7 @@ QString FileDialog::getOpenFileName(QWidget* parent, FileType fileType, const QS
     QString strFilter = openFileFilters(fileType);
     QString strSelectedFilter = getFilterForFile(strFilter, strInitialFilePath);
 
-    QString filePath = QFileDialog::getOpenFileName(parent,
+    QString filePath = StyledFileDialog::getOpenFileName(parent,
                                                     caption.isEmpty() ? openDialogCaption(fileType) : caption,
                                                     strInitialFilePath,
                                                     strFilter,
@@ -56,7 +57,7 @@ QStringList FileDialog::getOpenFileNames(QWidget* parent, FileType fileType, con
     QString strFilter = openFileFilters(fileType);
     QString strSelectedFilter = getFilterForFile(strFilter, strInitialFilePath);
 
-    QStringList filePaths = QFileDialog::getOpenFileNames(parent,
+    QStringList filePaths = StyledFileDialog::getOpenFileNames(parent,
                                                           caption.isEmpty() ? openDialogCaption(fileType) : caption,
                                                           strInitialFilePath,
                                                           strFilter,
@@ -87,7 +88,7 @@ QString FileDialog::getSaveFileName(QWidget* parent, FileType fileType, const QS
     QString strFilter = saveFileFilters(fileType);
     QString strSelectedFilter = getFilterForFile(strFilter, strInitialFilePath);
 
-    QString filePath = QFileDialog::getSaveFileName(parent,
+    QString filePath = StyledFileDialog::getSaveFileName(parent,
                                                     caption.isEmpty() ? saveDialogCaption(fileType) : caption,
                                                     strInitialFilePath,
                                                     strFilter,

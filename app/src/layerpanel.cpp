@@ -57,6 +57,7 @@ GNU General Public License for more details.
 #include "layergroup.h"
 #include "object.h"
 #include "layer.h"
+#include "layerpropertiesdialog.h"
 #include "keyframe.h"
 #include "bitmapimage.h"
 #include "vectorimage.h"
@@ -343,7 +344,7 @@ namespace
 
 }
 
-LayerPanel::LayerPanel(QWidget* parent) : BaseDockWidget(parent)
+LayerPanel::LayerPanel(QWidget* parent) : BaseDocker(parent)
 {
     setWindowTitle(tr("Layers"));
 }
@@ -837,12 +838,19 @@ void LayerPanel::renameLayerWithDialog(int layerId)
     Layer* layer = editor()->object() ? editor()->object()->findLayerById(layerId) : nullptr;
     if (layer == nullptr) return;
 
-    bool ok = false;
-    const QString newName = QInputDialog::getText(this, tr("Rename Layer"), tr("Layer name:"),
-                                                  QLineEdit::Normal, layer->name(), &ok).trimmed();
-    if (!ok || newName.isEmpty() || newName == layer->name()) return;
+    LayerPropertiesDialog dialog(layer->name(), layer->trackColor(),
+                                 LayerPropertiesDialog::defaultTrackColor(layer->type()), this);
+    if (dialog.exec() != QDialog::Accepted) return;
 
-    editor()->layers()->renameLayer(layer, newName);
+    const QString newName = dialog.name();
+    const bool colorChanged = dialog.trackColor() != layer->trackColor();
+    if (colorChanged) layer->setTrackColor(dialog.trackColor());
+
+    if (!newName.isEmpty() && newName != layer->name()) {
+        editor()->layers()->renameLayer(layer, newName);
+    } else if (colorChanged) {
+        editor()->layers()->notifyLayerChanged(layer);
+    }
     scheduleRebuild();
 }
 

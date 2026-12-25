@@ -42,7 +42,15 @@ void SelectionPainter::paint(QPainter& painter,
         painter.setPen(QPen(Qt::DashLine));
 
         // Draw current selection
-        painter.drawPolygon(projectedSelectionPolygon.toPolygon());
+        if (!tParams.originalSelectionPath.isEmpty())
+        {
+            // Shape selection (e.g. lasso): outline the real region
+            painter.drawPath(transform.map(tParams.originalSelectionPath));
+        }
+        else
+        {
+            painter.drawPolygon(projectedSelectionPolygon.toPolygon());
+        }
     }
     if (layer->type() == Layer::VECTOR)
     {

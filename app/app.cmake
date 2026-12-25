@@ -10,13 +10,14 @@ set(APP_HEADERS
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/app_util.h
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/app-pch.h
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/appearance.h
-    ${CMAKE_CURRENT_SOURCE_DIR}/app/src/basedockwidget.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/app/src/basedocker.h
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/basewidget.h
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/bucketoptionswidget.h
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/buttonappearancewatcher.h
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/cameracontextmenu.h
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/cameraoptionswidget.h
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/camerapropertiesdialog.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/app/src/layerpropertiesdialog.h
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/checkupdatesdialog.h
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/colorbox.h
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/colorinspector.h
@@ -32,6 +33,7 @@ set(APP_HEADERS
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/exportimagedialog.h
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/exportmoviedialog.h
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/filedialog.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/app/src/styledfiledialog.h
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/filespage.h
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/generalpage.h
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/importexportdialog.h
@@ -57,6 +59,7 @@ set(APP_HEADERS
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/timeline.h
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/timelinecells.h
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/strokeoptionswidget.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/app/src/brushpresetsdocker.h
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/timelinepage.h
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/titlebarwidget.h
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/toolbox.h
@@ -78,13 +81,14 @@ set(APP_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/actioncommands.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/addtransparencytopaperdialog.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/app_util.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/app/src/basedockwidget.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/app/src/basedocker.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/basewidget.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/bucketoptionswidget.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/buttonappearancewatcher.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/cameracontextmenu.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/cameraoptionswidget.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/camerapropertiesdialog.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/app/src/layerpropertiesdialog.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/checkupdatesdialog.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/colorbox.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/colorinspector.cpp
@@ -100,6 +104,7 @@ set(APP_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/exportimagedialog.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/exportmoviedialog.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/filedialog.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/app/src/styledfiledialog.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/filespage.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/generalpage.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/importexportdialog.cpp
@@ -123,6 +128,7 @@ set(APP_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/spinslider.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/statusbar.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/strokeoptionswidget.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/app/src/brushpresetsdocker.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/timecontrols.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/layerpanel.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/app/src/timeline.cpp

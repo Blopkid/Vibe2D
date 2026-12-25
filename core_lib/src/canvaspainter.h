@@ -22,6 +22,7 @@ GNU General Public License for more details.
 #include <QObject>
 #include <QTransform>
 #include <QPainter>
+#include <QPainterPath>
 #include "log.h"
 #include "pencildef.h"
 
@@ -68,7 +69,8 @@ public:
 
     void setOnionSkinOptions(const OnionSkinPainterOptions& onionSkinOptions) { mOnionSkinPainterOptions = onionSkinOptions;}
     void setOptions(const CanvasPainterOptions& p) { mOptions = p; }
-    void setTransformedSelection(QRect selection, QTransform transform);
+    /** @param path optional region inside @p selection (canvas coordinates); empty = whole rect */
+    void setTransformedSelection(QRect selection, QTransform transform, const QPainterPath& path = QPainterPath());
     void ignoreTransformedSelection();
 
     void setPaintSettings(const Object* object, int currentLayer, int frame, TiledBuffer* tilledBuffer);
@@ -138,6 +140,7 @@ private:
     bool mRenderTransform = false;
     QRect mSelection;
     QTransform mSelectionTransform;
+    QPainterPath mSelectionPath;
 
     // Caches specifically for when drawing on the canvas
     QPixmap mPostLayersPixmap;

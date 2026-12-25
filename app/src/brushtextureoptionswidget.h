@@ -20,13 +20,17 @@ GNU General Public License for more details.
 
 class BrushTool;
 class Editor;
-class QComboBox;
+class QCheckBox;
 class QLabel;
+class QListWidget;
+class QListWidgetItem;
 class QPushButton;
+class QSplitter;
+class QWidget;
 class SpinSlider;
 
-/// Texture settings of the Brush tool (stamp tip or paper pattern).
-/// Shown in the Options panel, under the stroke settings, only for the Brush tool.
+/// Special tip settings of the Brush tool: the imported tip grid, strength,
+/// rotation and randomness. The tip size follows the brush Size. Only visible when the tip type is Special.
 class BrushTextureOptionsWidget : public BaseWidget
 {
     Q_OBJECT
@@ -38,19 +42,26 @@ public:
 
 private:
     BrushTool* brushTool() const;
-    void onModeSelected(int index);
-    void onChooseImage();
-    void onClearImage();
-    void updateFileLabel();
+    void onImportImage();
+    void onInstallPack();
+    void onDeleteTip();
+    void onTipClicked(QListWidgetItem* item);
+    void refreshTipGrid();
+    void updateButtons();
+    void showStatus(const QString& text);
 
     Editor* mEditor = nullptr;
-    QComboBox* mModeCombo = nullptr;
-    QLabel* mFileLabel = nullptr;
+    QWidget* mContent = nullptr;
+    QSplitter* mSplitter = nullptr;
+    QListWidget* mTipGrid = nullptr;
     QLabel* mStatusLabel = nullptr;
-    QPushButton* mChooseButton = nullptr;
-    QPushButton* mClearButton = nullptr;
-    SpinSlider* mScaleSlider = nullptr;
+    QPushButton* mImportButton = nullptr;
+    QPushButton* mInstallButton = nullptr;
+    QPushButton* mDeleteButton = nullptr;
     SpinSlider* mStrengthSlider = nullptr;
+    SpinSlider* mRotationSlider = nullptr;
+    SpinSlider* mRandomnessSlider = nullptr;
+    QCheckBox* mFollowDirectionBox = nullptr;
 };
 
 #endif // BRUSHTEXTUREOPTIONSWIDGET_H

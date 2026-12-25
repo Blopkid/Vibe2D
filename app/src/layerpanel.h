@@ -18,7 +18,7 @@ GNU General Public License for more details.
 #ifndef LAYERPANEL_H
 #define LAYERPANEL_H
 
-#include "basedockwidget.h"
+#include "basedocker.h"
 #include "layer.h"
 
 class QCheckBox;
@@ -39,7 +39,7 @@ class KeyFrame;
  * A horizontal bar above the list edits the opacity of the current
  * layer's keyframe at the current frame.
  */
-class LayerPanel : public BaseDockWidget
+class LayerPanel : public BaseDocker
 {
     Q_OBJECT
 

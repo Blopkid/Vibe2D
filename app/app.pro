@@ -57,11 +57,12 @@ HEADERS += \
     src/generalpage.h \
     src/shortcutspage.h \
     src/strokeoptionswidget.h \
+    src/brushpresetsdocker.h \
     src/timelinepage.h \
     src/toolboxwidget.h \
     src/toolspage.h \
     src/titlebarwidget.h \
-    src/basedockwidget.h \
+    src/basedocker.h \
     src/colorbox.h \
     src/colorinspector.h \
     src/colorpalettewidget.h \
@@ -72,7 +73,9 @@ HEADERS += \
     src/timecontrols.h \
     src/cameracontextmenu.h \
     src/camerapropertiesdialog.h \
+    src/layerpropertiesdialog.h \
     src/filedialog.h \
+    src/styledfiledialog.h \
     src/vibe2d.h \
     src/exportmoviedialog.h \
     src/app_util.h \
@@ -126,11 +129,12 @@ SOURCES += \
     src/generalpage.cpp \
     src/shortcutspage.cpp \
     src/strokeoptionswidget.cpp \
+    src/brushpresetsdocker.cpp \
     src/timelinepage.cpp \
     src/toolboxwidget.cpp \
     src/toolspage.cpp \
     src/titlebarwidget.cpp \
-    src/basedockwidget.cpp \
+    src/basedocker.cpp \
     src/colorbox.cpp \
     src/colorinspector.cpp \
     src/colorpalettewidget.cpp \
@@ -141,7 +145,9 @@ SOURCES += \
     src/timecontrols.cpp \
     src/cameracontextmenu.cpp \
     src/camerapropertiesdialog.cpp \
+    src/layerpropertiesdialog.cpp \
     src/filedialog.cpp \
+    src/styledfiledialog.cpp \
     src/vibe2d.cpp \
     src/exportmoviedialog.cpp \
     src/errordialog.cpp \

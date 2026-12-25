@@ -43,7 +43,7 @@ GNU General Public License for more details.
 
 
 ColorPaletteWidget::ColorPaletteWidget(QWidget* parent) :
-    BaseDockWidget(parent),
+    BaseDocker(parent),
     ui(new Ui::ColorPalette)
 {
     ui->setupUi(this);

@@ -65,13 +65,14 @@ void CanvasPainter::setViewTransform(const QTransform view, const QTransform vie
     }
 }
 
-void CanvasPainter::setTransformedSelection(QRect selection, QTransform transform)
+void CanvasPainter::setTransformedSelection(QRect selection, QTransform transform, const QPainterPath& path)
 {
     // Make sure that the selection is not empty
     if (selection.width() > 0 && selection.height() > 0)
     {
         mSelection = selection;
         mSelectionTransform = transform;
+        mSelectionPath = path;
         mRenderTransform = true;
     }
     else
@@ -85,6 +86,7 @@ void CanvasPainter::ignoreTransformedSelection()
 {
     mRenderTransform = false;
     mSelectionTransform.reset();
+    mSelectionPath = QPainterPath();
     mSelection = QRect();
 }
 
@@ -597,8 +599,15 @@ void CanvasPainter::paintTransformedSelection(QPainter& painter, BitmapImage* bi
     QPixmap transformedPixmap = QPixmap(mSelection.size());
     transformedPixmap.fill(Qt::transparent);
 
+    const bool hasPath = !mSelectionPath.isEmpty();
+
     QPainter imagePainter(&transformedPixmap);
     imagePainter.translate(-selection.topLeft());
+    if (hasPath)
+    {
+        // Shape selection: only the pixels inside the region are lifted
+        imagePainter.setClipPath(mSelectionPath);
+    }
     imagePainter.drawImage(bitmapImage->topLeft(), *bitmapImage->image());
     imagePainter.end();
 
@@ -609,7 +618,14 @@ void CanvasPainter::paintTransformedSelection(QPainter& painter, BitmapImage* bi
     // Clear the painted area to make it look like the content has been erased
     painter.save();
     painter.setCompositionMode(QPainter::CompositionMode_Clear);
-    painter.fillRect(selection, QColor(255,255,255,255));
+    if (hasPath)
+    {
+        painter.fillPath(mSelectionPath, QColor(255,255,255,255));
+    }
+    else
+    {
+        painter.fillRect(selection, QColor(255,255,255,255));
+    }
     painter.restore();
 
     // Multiply the selection and view matrix to get proper rotation and scale values

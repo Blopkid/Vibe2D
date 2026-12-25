@@ -35,21 +35,21 @@ GNU General Public License for more details.
 #include "layermanager.h"
 #include "pencilsettings.h"
 
-ToolBoxDockWidget::ToolBoxDockWidget(QWidget* parent) :
-    BaseDockWidget(parent)
+ToolBoxDocker::ToolBoxDocker(QWidget* parent) :
+    BaseDocker(parent)
 {
     mWidget = new ToolBoxWidget(this);
 
     setWindowTitle(tr("Tools", "Window title of Tools"));
 }
 
-ToolBoxDockWidget::~ToolBoxDockWidget()
+ToolBoxDocker::~ToolBoxDocker()
 {
     QSettings settings(VIBE2D, VIBE2D);
     settings.setValue("ToolBoxGeom", this->saveGeometry());
 }
 
-void ToolBoxDockWidget::initUI()
+void ToolBoxDocker::initUI()
 {
     mWidget->setEditor(editor());
     mWidget->initUI();
@@ -57,7 +57,7 @@ void ToolBoxDockWidget::initUI()
     setWidget(mWidget);
     setContentsMargins(0,0,0,0);
 
-    connect(editor()->layers(), &LayerManager::currentLayerChanged, this, &ToolBoxDockWidget::onLayerDidChange);
+    connect(editor()->layers(), &LayerManager::currentLayerChanged, this, &ToolBoxDocker::onLayerDidChange);
 
     QSettings settings(VIBE2D, VIBE2D);
     restoreGeometry(settings.value("ToolBoxGeom").toByteArray());
@@ -66,17 +66,17 @@ void ToolBoxDockWidget::initUI()
     setMinimumSize(mWidget->minimumSize());
 }
 
-void ToolBoxDockWidget::setActiveTool(ToolType type)
+void ToolBoxDocker::setActiveTool(ToolType type)
 {
     mWidget->setActiveTool(type);
 }
 
-void ToolBoxDockWidget::updateUI()
+void ToolBoxDocker::updateUI()
 {
     mWidget->updateUI();
 }
 
-void ToolBoxDockWidget::onLayerDidChange(int)
+void ToolBoxDocker::onLayerDidChange(int)
 {
     BaseTool* currentTool = editor()->tools()->currentTool();
     if (currentTool->type() == MOVE || currentTool->type() == CAMERA)

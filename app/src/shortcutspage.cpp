@@ -25,7 +25,10 @@ GNU General Public License for more details.
 #include <QMessageBox>
 #include "pencilsettings.h"
 #include <QFile>
-#include <QFileDialog>
+#include "styledfiledialog.h"
+
+#include <QDir>
+#include <QFileInfo>
 #include <QLineEdit>
 #include <QShortcut>
 
@@ -144,10 +147,11 @@ void ShortcutsPage::saveShortcutsButtonClicked()
     if (fDir.isEmpty())
         fDir = QDir::homePath();
 
-    QString fileName = QFileDialog::getSaveFileName(this,
+    QString fileName = StyledFileDialog::getSaveFileName(this,
                                                     tr("Save Vibe2D Shortcut file"),
                                                     fDir + "/" + tr("untitled.pcls"),
-                                                    tr("Vibe2D Shortcut File(*.pcls)"));
+                                                    tr("Vibe2D Shortcut File(*.pcls)"),
+                                                    nullptr);
     settings.setValue("Shortcuts", fileName);
     settings.endGroup();
 
@@ -170,10 +174,11 @@ void ShortcutsPage::loadShortcutsButtonClicked()
     if (fDir.isEmpty())
         fDir = QDir::homePath();
 
-    QString fileName = QFileDialog::getOpenFileName(this,
+    QString fileName = StyledFileDialog::getOpenFileName(this,
                                                     tr("Open Vibe2D Shortcut file"),
                                                     fDir,
-                                                    tr("Vibe2D Shortcut File(*.pcls)"));
+                                                    tr("Vibe2D Shortcut File(*.pcls)"),
+                                                    nullptr);
 
     if (!QFileInfo(fileName).isReadable())
     {
@@ -427,6 +432,11 @@ static QString getHumanReadableShortcutName(const QString& cmdName)
         {CMD_TOOL_MOVE, ShortcutsPage::tr("Move Tool", "Shortcut")},
         {CMD_TOOL_POLYLINE, ShortcutsPage::tr("Polyline Tool", "Shortcut")},
         {CMD_TOOL_SELECT, ShortcutsPage::tr("Select Tool", "Shortcut")},
+        {CMD_TOOL_SELECT_RECTANGLE, ShortcutsPage::tr("Select Tool: Rectangle", "Shortcut")},
+        {CMD_TOOL_SELECT_FREEHAND, ShortcutsPage::tr("Select Tool: Freehand (Lasso)", "Shortcut")},
+        {CMD_TOOL_SELECT_CIRCLE, ShortcutsPage::tr("Select Tool: Circle", "Shortcut")},
+        {CMD_TOOL_SELECT_MAGNETIC, ShortcutsPage::tr("Select Tool: Magnetic Lasso", "Shortcut")},
+        {CMD_TOOL_SELECT_WAND, ShortcutsPage::tr("Select Tool: Magic Wand", "Shortcut")},
         {CMD_TOOL_SMUDGE, ShortcutsPage::tr("Smudge Tool", "Shortcut")},
         {CMD_RESET_ALL_TOOLS, ShortcutsPage::tr("Reset all tools to default", "Shortcut")},
         {CMD_CHANGE_LINE_COLOR_KEYFRAME, ShortcutsPage::tr("Change Line Color (Current keyframe)", "Shortcut")},

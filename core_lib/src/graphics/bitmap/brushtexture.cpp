@@ -18,6 +18,9 @@ GNU General Public License for more details.
 #include <QBrush>
 #include <QPainter>
 #include <QRadialGradient>
+#include <QRandomGenerator>
+
+#include <cmath>
 
 namespace
 {
@@ -180,10 +183,48 @@ QImage BrushTexture::renderDab(const StrokeDab& dab, const QColor& color, QPoint
     }
 
     if (dab.textureMode == TextureMode::Stamp) {
-        const int size = qMax(1, qRound(dab.width * dab.textureScale / 100.0));
-        origin = QPoint(qRound(dab.point.x() - size / 2.0),
-                        qRound(dab.point.y() - size / 2.0));
-        return tip(size, color);
+        // The tip size follows the brush Size alone; there is no separate texture scale.
+        const int size = qMax(1, qRound(dab.width));
+        const QImage upright = tip(size, color);
+        if (upright.isNull()) {
+            return QImage();
+        }
+
+        // Each dab gets its own angle: the fixed rotation plus a random offset
+        // of up to half a turn each way at 100% randomness.
+        qreal angle = dab.textureRotation;
+        if (dab.textureFollowDirection) {
+            angle += dab.directionAngle;
+        }
+        if (dab.textureRandomness > 0.0) {
+            const qreal spread = dab.textureRandomness / 100.0 * 180.0;
+            angle += (QRandomGenerator::global()->generateDouble() * 2.0 - 1.0) * spread;
+        }
+
+        if (std::fmod(angle, 360.0) == 0.0) {
+            origin = QPoint(qRound(dab.point.x() - size / 2.0),
+                            qRound(dab.point.y() - size / 2.0));
+            return upright;
+        }
+
+        // Rotating a square tip needs room for its diagonal. The rotated tip is
+        // drawn centred in a square canvas of that size, which is then placed on
+        // the dab point the same way as the upright tip.
+        const int side = qCeil(size * 1.4142135623730951) + 2;
+        origin = QPoint(qRound(dab.point.x() - side / 2.0),
+                        qRound(dab.point.y() - side / 2.0));
+
+        QImage rotated(side, side, QImage::Format_ARGB32_Premultiplied);
+        rotated.fill(Qt::transparent);
+
+        QPainter painter(&rotated);
+        painter.setRenderHint(QPainter::SmoothPixmapTransform, true);
+        painter.translate(side / 2.0, side / 2.0);
+        painter.rotate(angle);
+        painter.drawImage(QPointF(-size / 2.0, -size / 2.0), upright);
+        painter.end();
+
+        return rotated.convertToFormat(QImage::Format_ARGB32);
     }
 
     if (dab.textureMode == TextureMode::Pattern) {

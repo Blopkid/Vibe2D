@@ -26,6 +26,7 @@ GNU General Public License for more details.
 #include <QDebug>
 
 #include "camerapropertiesdialog.h"
+#include "layerpropertiesdialog.h"
 #include "editor.h"
 #include "keyframe.h"
 #include "layermanager.h"
@@ -416,13 +417,8 @@ void TimeLineCells::paintTrack(QPainter& painter, const Layer* layer,
                        bool selected, int frameSize) const
 {
     const QPalette palette = QApplication::palette();
-    QColor col;
-    // Color each track according to the layer type
-    if (layer->type() == Layer::BITMAP) col = QColor(51, 155, 252);
-    if (layer->type() == Layer::VECTOR) col = QColor(70, 205, 123);
-    if (layer->type() == Layer::SOUND) col = QColor(255, 141, 112);
-    if (layer->type() == Layer::CAMERA) col = QColor(253, 202, 92);
-    if (layer->type() == Layer::GROUP) col = QColor(150, 150, 160);
+    // A user-chosen track color overrides the default for the layer type
+    QColor col = layer->trackColor().isValid() ? layer->trackColor() : LayerPropertiesDialog::defaultTrackColor(layer->type());
     // Dim invisible layers
     if (!layer->visible()) col.setAlpha(64);
 
@@ -1196,16 +1192,22 @@ void TimeLineCells::editLayerProperties(LayerCamera* cameraLayer) const
     QRegularExpression regex("([\\x{FFEF}-\\x{FFFF}])+");
 
     CameraPropertiesDialog dialog(cameraLayer->name(), cameraLayer->getViewRect().width(),
-                                  cameraLayer->getViewRect().height(), const_cast<TimeLineCells*>(this));
+                                  cameraLayer->getViewRect().height(), const_cast<TimeLineCells*>(this),
+                                  cameraLayer->trackColor(), LayerPropertiesDialog::defaultTrackColor(Layer::CAMERA));
     if (dialog.exec() != QDialog::Accepted)
     {
         return;
     }
     QString name = dialog.getName().replace(regex, "");
 
+    cameraLayer->setTrackColor(dialog.getTrackColor());
     if (!name.isEmpty())
     {
         mEditor->layers()->renameLayer(cameraLayer, name);
+    }
+    else
+    {
+        mEditor->layers()->notifyLayerChanged(cameraLayer);
     }
     QSettings settings(VIBE2D, VIBE2D);
     settings.setValue(SETTING_FIELD_W, dialog.getWidth());
@@ -1218,18 +1220,26 @@ void TimeLineCells::editLayerName(Layer* layer) const
 {
     QRegularExpression regex("([\\x{FFEF}-\\x{FFFF}])+");
 
-    bool ok;
-    QString name = QInputDialog::getText(const_cast<TimeLineCells*>(this), tr("Layer Properties"),
-                                         tr("Layer name:"), QLineEdit::Normal,
-                                         layer->name(), &ok);
-    name.replace(regex, "");
-    if (!ok || name.isEmpty())
+    LayerPropertiesDialog dialog(layer->name(), layer->trackColor(),
+                                 LayerPropertiesDialog::defaultTrackColor(layer->type()), const_cast<TimeLineCells*>(this));
+    if (dialog.exec() != QDialog::Accepted)
     {
         return;
     }
 
-    mEditor->layers()->renameLayer(layer, name);
+    QString name = dialog.name().replace(regex, "");
+    layer->setTrackColor(dialog.trackColor());
+    if (!name.isEmpty())
+    {
+        mEditor->layers()->renameLayer(layer, name);
+    }
+    else
+    {
+        // Color changed without a rename: refresh the timeline
+        mEditor->layers()->notifyLayerChanged(layer);
+    }
 }
+
 
 void TimeLineCells::hScrollChange(int x)
 {

@@ -6924,7 +6924,7 @@ or cancel</source>
     </message>
 </context>
 <context>
-    <name>ToolBoxDockWidget</name>
+    <name>ToolBoxDocker</name>
     <message>
         <location filename="../app/src/toolbox.cpp" line="43"/>
         <source>Tools</source>

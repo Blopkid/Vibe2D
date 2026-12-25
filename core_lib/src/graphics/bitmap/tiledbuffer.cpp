@@ -80,6 +80,7 @@ void TiledBuffer::drawBrush(QPointF point, qreal brushWidth, QPen pen, QBrush br
             QPainter painter(&tile->highPrecision());
 
             painter.translate(-tile->pos());
+            if (!mClipPath.isEmpty()) { painter.setClipPath(mClipPath); }
             painter.setRenderHint(QPainter::Antialiasing, antialiasing);
             painter.setPen(pen);
             painter.setBrush(brush);
@@ -115,6 +116,7 @@ void TiledBuffer::drawImage(const QImage& image, const QRect& imageBounds, QPain
             QPainter painter(&tile->highPrecision());
 
             painter.translate(-tile->pos());
+            if (!mClipPath.isEmpty()) { painter.setClipPath(mClipPath); }
             painter.setRenderHint(QPainter::Antialiasing, antialiasing);
             painter.setCompositionMode(cm);
             painter.setOpacity(opacity);
@@ -149,6 +151,7 @@ void TiledBuffer::drawPath(QPainterPath path, QPen pen, QBrush brush,
             QPainter painter(&tile->highPrecision());
 
             painter.translate(-tile->pos());
+            if (!mClipPath.isEmpty()) { painter.setClipPath(mClipPath); }
             painter.setRenderHint(QPainter::Antialiasing, antialiasing);
             painter.setPen(pen);
             painter.setBrush(brush);

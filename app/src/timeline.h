@@ -17,7 +17,7 @@ GNU General Public License for more details.
 #ifndef TIMELINE_H
 #define TIMELINE_H
 
-#include "basedockwidget.h"
+#include "basedocker.h"
 
 class QScrollBar;
 class Editor;
@@ -28,7 +28,7 @@ class QToolButton;
 class QWheelEvent;
 
 
-class TimeLine : public BaseDockWidget
+class TimeLine : public BaseDocker
 {
     Q_OBJECT
 

@@ -101,6 +101,9 @@ StrokeDab StrokeEngine::dabAt(QPointF point, const StrokeParameters& parameters,
     dab.textureMode = style.textureMode;
     dab.textureScale = parameters.textureScale;
     dab.textureStrength = parameters.textureStrength;
+    dab.textureRotation = parameters.textureRotation;
+    dab.textureRandomness = parameters.textureRandomness;
+    dab.textureFollowDirection = parameters.textureFollowDirection;
     dab.texture = parameters.texture;
     return dab;
 }
@@ -128,10 +131,16 @@ QVector<StrokeDab> StrokeEngine::segmentDabs(QPointF& anchor,
     }
     const int steps = qRound(distance / dabStep);
 
+    // Every dab of this segment shares the segment direction, in degrees (screen coordinates).
+    const QPointF delta = currentPoint - anchor;
+    const qreal segmentAngle = qRadiansToDegrees(qAtan2(delta.y(), delta.x()));
+
     for (int i = 0; i < steps; i++)
     {
         const QPointF point = anchor + (i + 1) * dabStep * (currentPoint - anchor) / distance;
-        dabs.append(dabAt(point, parameters, style));
+        StrokeDab dab = dabAt(point, parameters, style);
+        dab.directionAngle = segmentAngle;
+        dabs.append(dab);
         if (i == (steps - 1))
         {
             anchor = currentPoint;

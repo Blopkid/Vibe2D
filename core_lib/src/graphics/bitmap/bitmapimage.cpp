@@ -866,6 +866,34 @@ void BitmapImage::clear(QRect rectangle)
     modification();
 }
 
+void BitmapImage::clearPath(const QPainterPath& path)
+{
+    if (path.isEmpty() || mBounds.isEmpty()) { return; }
+
+    QPainter painter(image());
+    painter.translate(-mBounds.topLeft());
+    painter.setRenderHint(QPainter::Antialiasing, true);
+    painter.setCompositionMode(QPainter::CompositionMode_Clear);
+    painter.fillPath(path, QColor(0, 0, 0, 0));
+    painter.end();
+
+    modification();
+}
+
+void BitmapImage::keepOnlyPath(const QPainterPath& path)
+{
+    if (mBounds.isEmpty()) { return; }
+
+    QPainter painter(image());
+    painter.translate(-mBounds.topLeft());
+    painter.setRenderHint(QPainter::Antialiasing, true);
+    painter.setCompositionMode(QPainter::CompositionMode_DestinationIn);
+    painter.fillPath(path, QColor(0, 0, 0, 255));
+    painter.end();
+
+    modification();
+}
+
 bool BitmapImage::floodFill(BitmapImage** replaceImage,
                             const BitmapImage* targetImage,
                             const QRect& cameraRect,

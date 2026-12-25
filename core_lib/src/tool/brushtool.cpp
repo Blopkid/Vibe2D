@@ -66,6 +66,9 @@ void BrushTool::loadSettings()
     mPropertyUsed[StrokeToolProperties::TEXTURE_MODE] = { Layer::BITMAP };
     mPropertyUsed[StrokeToolProperties::TEXTURE_SCALE] = { Layer::BITMAP };
     mPropertyUsed[StrokeToolProperties::TEXTURE_STRENGTH] = { Layer::BITMAP };
+    mPropertyUsed[StrokeToolProperties::TEXTURE_ROTATION] = { Layer::BITMAP };
+    mPropertyUsed[StrokeToolProperties::TEXTURE_RANDOMNESS] = { Layer::BITMAP };
+    mPropertyUsed[StrokeToolProperties::TEXTURE_FOLLOW_DIRECTION] = { Layer::BITMAP };
 
     QSettings pencilSettings(VIBE2D, VIBE2D);
 
@@ -88,6 +91,9 @@ void BrushTool::loadSettings()
     info[StrokeToolProperties::TEXTURE_MODE] = PropertyInfo(0, 2, 0);
     info[StrokeToolProperties::TEXTURE_SCALE] = PropertyInfo(10.0, 300.0, 100.0);
     info[StrokeToolProperties::TEXTURE_STRENGTH] = PropertyInfo(0.0, 100.0, 100.0);
+    info[StrokeToolProperties::TEXTURE_ROTATION] = PropertyInfo(0.0, 360.0, 0.0);
+    info[StrokeToolProperties::TEXTURE_RANDOMNESS] = PropertyInfo(0.0, 100.0, 0.0);
+    info[StrokeToolProperties::TEXTURE_FOLLOW_DIRECTION] = PropertyInfo(false);
 
     toolProperties().insertProperties(info);
     toolProperties().loadFrom(typeName(), pencilSettings);
@@ -291,6 +297,9 @@ void BrushTool::applyTexture(StrokeParameters& parameters) const
 {
     parameters.textureScale = mSettings.textureScale();
     parameters.textureStrength = mSettings.textureStrength();
+    parameters.textureRotation = mSettings.textureRotation();
+    parameters.textureRandomness = mSettings.textureRandomness();
+    parameters.textureFollowDirection = mSettings.textureFollowDirection();
     const bool active = mTexture.isValid() && strokeStyle().textureMode != TextureMode::Off;
     parameters.texture = active ? &mTexture : nullptr;
 }

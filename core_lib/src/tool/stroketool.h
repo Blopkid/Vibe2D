@@ -87,6 +87,9 @@ public:
     virtual void setTextureMode(int mode);
     virtual void setTextureScale(qreal scale);
     virtual void setTextureStrength(qreal strength);
+    virtual void setTextureRotation(qreal degrees);
+    virtual void setTextureRandomness(qreal percent);
+    virtual void setTextureFollowDirection(bool enabled);
 
     /// Builds the engine style from the tool's current properties.
     StrokeStyle strokeStyle() const;
@@ -111,6 +114,8 @@ signals:
     void textureModeChanged(int mode);
     void textureScaleChanged(qreal scale);
     void textureStrengthChanged(qreal strength);
+    void textureRotationChanged(qreal degrees);
+    void textureRandomnessChanged(qreal percent);
 
 public slots:
     void onPreferenceChanged(SETTING setting);

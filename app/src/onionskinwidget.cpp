@@ -275,7 +275,7 @@ private:
 };
 
 OnionSkinWidget::OnionSkinWidget(QWidget *parent) :
-    BaseDockWidget(parent),
+    BaseDocker(parent),
     ui(new Ui::OnionSkin)
 {
     ui->setupUi(this);

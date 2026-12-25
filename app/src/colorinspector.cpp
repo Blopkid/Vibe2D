@@ -27,7 +27,7 @@ GNU General Public License for more details.
 
 
 ColorInspector::ColorInspector(QWidget *parent) :
-    BaseDockWidget(parent)
+    BaseDocker(parent)
 {
     QWidget* innerWidget = new QWidget;
     setWindowTitle(tr("Color Inspector", "Window title of color inspector"));

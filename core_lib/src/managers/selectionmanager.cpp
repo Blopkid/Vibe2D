@@ -279,11 +279,34 @@ void SelectionManager::setSelection(QRectF rect, bool roundPixels)
     }
     mSelectionPolygon = rect;
     mOriginalRect = rect;
+    mSelectionPath = QPainterPath();
     mScaleX = 1;
     mScaleY = 1;
     mRotatedAngle = 0;
 
     emit selectionChanged();
+}
+
+void SelectionManager::setSelectionPath(const QPainterPath& path)
+{
+    mSelectionPath = path;
+    emit selectionChanged();
+}
+
+QPainterPath SelectionManager::drawingClipPath() const
+{
+    if (!mOriginalRect.isValid()) { return QPainterPath(); }
+
+    QPainterPath region;
+    if (hasSelectionPath())
+    {
+        region = mSelectionPath;
+    }
+    else
+    {
+        region.addRect(mOriginalRect);
+    }
+    return mSelectionTransform.map(region);
 }
 
 void SelectionManager::setTransformAnchor(const QPointF& point)
@@ -345,6 +368,7 @@ void SelectionManager::resetSelectionProperties()
     resetSelectionTransformProperties();
     mSelectionPolygon = QPolygonF();
     mOriginalRect = QRectF();
+    mSelectionPath = QPainterPath();
     mMoveMode = MoveMode::NONE;
     emit selectionChanged();
 }

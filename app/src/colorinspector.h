@@ -17,13 +17,13 @@ GNU General Public License for more details.
 #define COLORSPINBOXGROUP_H
 
 #include <QPaintEvent>
-#include "basedockwidget.h"
+#include "basedocker.h"
 
 namespace Ui {
 class ColorInspector;
 }
 
-class ColorInspector : public BaseDockWidget
+class ColorInspector : public BaseDocker
 {
     Q_OBJECT
 

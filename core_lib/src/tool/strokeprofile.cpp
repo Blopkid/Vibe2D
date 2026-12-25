@@ -132,6 +132,9 @@ StrokeProfile makeBrushProfile()
     profile.propertyUsed[StrokeToolProperties::TEXTURE_MODE] = { Layer::BITMAP };
     profile.propertyUsed[StrokeToolProperties::TEXTURE_SCALE] = { Layer::BITMAP };
     profile.propertyUsed[StrokeToolProperties::TEXTURE_STRENGTH] = { Layer::BITMAP };
+    profile.propertyUsed[StrokeToolProperties::TEXTURE_ROTATION] = { Layer::BITMAP };
+    profile.propertyUsed[StrokeToolProperties::TEXTURE_RANDOMNESS] = { Layer::BITMAP };
+    profile.propertyUsed[StrokeToolProperties::TEXTURE_FOLLOW_DIRECTION] = { Layer::BITMAP };
     profile.propertyUsed[StrokeToolProperties::OPACITY_VALUE] = { Layer::BITMAP };
     profile.propertyUsed[StrokeToolProperties::FLOW_VALUE] = { Layer::BITMAP };
     profile.propertyUsed[StrokeToolProperties::SPACING_VALUE] = { Layer::BITMAP };
@@ -150,6 +153,9 @@ StrokeProfile makeBrushProfile()
     profile.propertyInfo[StrokeToolProperties::TEXTURE_MODE] = PropertyInfo(0, 2, 0);
     profile.propertyInfo[StrokeToolProperties::TEXTURE_SCALE] = PropertyInfo(10.0, 300.0, 100.0);
     profile.propertyInfo[StrokeToolProperties::TEXTURE_STRENGTH] = PropertyInfo(0.0, 100.0, 100.0);
+    profile.propertyInfo[StrokeToolProperties::TEXTURE_ROTATION] = PropertyInfo(0.0, 360.0, 0.0);
+    profile.propertyInfo[StrokeToolProperties::TEXTURE_RANDOMNESS] = PropertyInfo(0.0, 100.0, 0.0);
+    profile.propertyInfo[StrokeToolProperties::TEXTURE_FOLLOW_DIRECTION] = PropertyInfo(false);
     profile.propertyInfo[StrokeToolProperties::PRESSURE_ENABLED] = PropertyInfo(true);
     profile.propertyInfo[StrokeToolProperties::INVISIBILITY_ENABLED] = PropertyInfo(false);
     profile.propertyInfo[StrokeToolProperties::STABILIZATION_VALUE] = PropertyInfo(StabilizationLevel::NONE, StabilizationLevel::STRONG, StabilizationLevel::STRONG);

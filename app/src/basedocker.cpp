@@ -18,11 +18,11 @@ GNU General Public License for more details.
 #include <QLayout>
 #include <QResizeEvent>
 
-#include "basedockwidget.h"
+#include "basedocker.h"
 #include "platformhandler.h"
 #include "titlebarwidget.h"
 
-BaseDockWidget::BaseDockWidget(QWidget* pParent)
+BaseDocker::BaseDocker(QWidget* pParent)
 : QDockWidget(pParent, Qt::Tool)
 {
 
@@ -42,7 +42,7 @@ BaseDockWidget::BaseDockWidget(QWidget* pParent)
     setTitleBarWidget(mTitleBarWidget);
     mNoTitleBarWidget->hide();
 
-    connect(mTitleBarWidget, &TitleBarWidget::closeButtonPressed, this, &BaseDockWidget::close);
+    connect(mTitleBarWidget, &TitleBarWidget::closeButtonPressed, this, &BaseDocker::close);
 
     connect(mTitleBarWidget, &TitleBarWidget::undockButtonPressed, this, [this] {
        setFloating(!isFloating());
@@ -52,11 +52,11 @@ BaseDockWidget::BaseDockWidget(QWidget* pParent)
     connect(this, &QDockWidget::windowTitleChanged, mTitleBarWidget, &TitleBarWidget::setTitle);
 }
 
-BaseDockWidget::~BaseDockWidget()
+BaseDocker::~BaseDocker()
 {
 }
 
-void BaseDockWidget::lock(bool locked)
+void BaseDocker::lock(bool locked)
 {
     // https://doc.qt.io/qt-5/qdockwidget.html#setTitleBarWidget
     // A empty QWidget results in the title bar being hidden.
@@ -71,13 +71,13 @@ void BaseDockWidget::lock(bool locked)
     mLocked = locked;
 }
 
-void BaseDockWidget::setTitle(const QString& title)
+void BaseDocker::setTitle(const QString& title)
 {
     if (!mTitleBarWidget) { return; }
     mTitleBarWidget->setTitle(title);
 }
 
-void BaseDockWidget::resizeEvent(QResizeEvent *event)
+void BaseDocker::resizeEvent(QResizeEvent *event)
 {
     QDockWidget::resizeEvent(event);
 

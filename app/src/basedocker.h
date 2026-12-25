@@ -23,12 +23,12 @@ GNU General Public License for more details.
 class Editor;
 class TitleBarWidget;
 
-class BaseDockWidget : public QDockWidget
+class BaseDocker : public QDockWidget
 {
     Q_OBJECT
 protected:
-    explicit BaseDockWidget(QWidget* pParent);
-    virtual  ~BaseDockWidget();
+    explicit BaseDocker(QWidget* pParent);
+    virtual  ~BaseDocker();
 
 public:
     virtual void initUI() = 0;

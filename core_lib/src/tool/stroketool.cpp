@@ -527,6 +527,23 @@ void StrokeTool::setTextureStrength(qreal strength)
     emit textureStrengthChanged(strokeToolProperties().textureStrength());
 }
 
+void StrokeTool::setTextureRotation(qreal degrees)
+{
+    toolProperties().setBaseValue(StrokeToolProperties::TEXTURE_ROTATION, degrees);
+    emit textureRotationChanged(strokeToolProperties().textureRotation());
+}
+
+void StrokeTool::setTextureFollowDirection(bool enabled)
+{
+    toolProperties().setBaseValue(StrokeToolProperties::TEXTURE_FOLLOW_DIRECTION, enabled);
+}
+
+void StrokeTool::setTextureRandomness(qreal percent)
+{
+    toolProperties().setBaseValue(StrokeToolProperties::TEXTURE_RANDOMNESS, percent);
+    emit textureRandomnessChanged(strokeToolProperties().textureRandomness());
+}
+
 void StrokeTool::setSpacing(qreal spacing)
 {
     toolProperties().setBaseValue(StrokeToolProperties::SPACING_VALUE, spacing);

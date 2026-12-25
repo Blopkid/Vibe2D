@@ -19,9 +19,18 @@ GNU General Public License for more details.
 #include "ui_camerapropertiesdialog.h"
 #include "app_util.h"
 
-CameraPropertiesDialog::CameraPropertiesDialog(const QString& name, int width, int height, QWidget* parent) :
+#include <QBoxLayout>
+#include <QColorDialog>
+#include <QHBoxLayout>
+#include <QLabel>
+#include <QPushButton>
+
+CameraPropertiesDialog::CameraPropertiesDialog(const QString& name, int width, int height, QWidget* parent,
+                                               const QColor& trackColor, const QColor& defaultTrackColor) :
     QDialog(parent),
-    ui(new Ui::CameraPropertiesDialog)
+    ui(new Ui::CameraPropertiesDialog),
+    mTrackColor(trackColor),
+    mDefaultTrackColor(defaultTrackColor)
 {
     ui->setupUi(this);
     makeDialogStayOnTop(*this);
@@ -29,6 +38,46 @@ CameraPropertiesDialog::CameraPropertiesDialog(const QString& name, int width, i
     ui->nameBox->setText(name);
     ui->widthBox->setValue(width);
     ui->heightBox->setValue(height);
+
+    // Add a track color row just above the button box (last item of the vertical layout)
+    mColorButton = new QPushButton(this);
+    QPushButton* resetButton = new QPushButton(tr("Default"), this);
+    QHBoxLayout* colorLayout = new QHBoxLayout;
+    colorLayout->addWidget(new QLabel(tr("Track color:"), this));
+    colorLayout->addWidget(mColorButton, 1);
+    colorLayout->addWidget(resetButton);
+    if (auto box = qobject_cast<QBoxLayout*>(layout()))
+    {
+        box->insertLayout(box->count() - 1, colorLayout);
+    }
+
+    connect(mColorButton, &QPushButton::clicked, this, &CameraPropertiesDialog::chooseColor);
+    connect(resetButton, &QPushButton::clicked, this, &CameraPropertiesDialog::resetColor);
+    updateColorButton();
+}
+
+void CameraPropertiesDialog::chooseColor()
+{
+    QColor initial = mTrackColor.isValid() ? mTrackColor : mDefaultTrackColor;
+    QColor picked = QColorDialog::getColor(initial, this, tr("Track color"));
+    if (picked.isValid())
+    {
+        mTrackColor = picked;
+        updateColorButton();
+    }
+}
+
+void CameraPropertiesDialog::resetColor()
+{
+    mTrackColor = QColor();
+    updateColorButton();
+}
+
+void CameraPropertiesDialog::updateColorButton()
+{
+    const QColor shown = mTrackColor.isValid() ? mTrackColor : mDefaultTrackColor;
+    mColorButton->setText(mTrackColor.isValid() ? shown.name() : tr("Default (%1)").arg(shown.name()));
+    mColorButton->setStyleSheet(QString("background-color: %1;").arg(shown.name()));
 }
 
 CameraPropertiesDialog::~CameraPropertiesDialog()

@@ -416,6 +416,9 @@ struct StrokeToolProperties: public ToolPropertiesBase
         TEXTURE_MODE             = 116,  ///< 0 off, 1 stamp tip, 2 paper pattern
         TEXTURE_SCALE            = 117,  ///< Percent (10..300)
         TEXTURE_STRENGTH         = 118,  ///< Percent (0..100)
+        TEXTURE_ROTATION         = 119,  ///< Degrees (0..360) applied to the texture tip
+        TEXTURE_RANDOMNESS       = 120,  ///< Percent (0..100) of random rotation per dab
+        TEXTURE_FOLLOW_DIRECTION = 121,  ///< Rotate the texture tip along the stroke direction
 
         END                 = 199,
     };
@@ -442,7 +445,10 @@ struct StrokeToolProperties: public ToolPropertiesBase
             { SPACING_PRESSURE_ENABLED, "SpacingPressureEnabled" },
             { TEXTURE_MODE,             "TextureMode" },
             { TEXTURE_SCALE,            "TextureScale" },
-            { TEXTURE_STRENGTH,         "TextureStrength" }
+            { TEXTURE_STRENGTH,         "TextureStrength" },
+            { TEXTURE_ROTATION,         "TextureRotation" },
+            { TEXTURE_RANDOMNESS,       "TextureRandomness" },
+            { TEXTURE_FOLLOW_DIRECTION, "TextureFollowDirection" }
         });
     }
 
@@ -481,6 +487,11 @@ struct StrokeToolProperties: public ToolPropertiesBase
     qreal textureScale() const { return getInfo(TEXTURE_SCALE).realValue(); }
     /// Texture strength in percent (0..100).
     qreal textureStrength() const { return getInfo(TEXTURE_STRENGTH).realValue(); }
+    /// Texture tip rotation in degrees (0..360).
+    qreal textureRotation() const { return getInfo(TEXTURE_ROTATION).realValue(); }
+    /// Texture tip randomness in percent (0..100).
+    qreal textureRandomness() const { return getInfo(TEXTURE_RANDOMNESS).realValue(); }
+    bool textureFollowDirection() const { return getInfo(TEXTURE_FOLLOW_DIRECTION).boolValue(); }
 
 private:
     ToolProperties mToolProperties;

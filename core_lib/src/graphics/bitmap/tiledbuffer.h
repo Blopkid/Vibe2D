@@ -18,6 +18,7 @@ GNU General Public License for more details.
 
 #include <QObject>
 #include <QPainter>
+#include <QPainterPath>
 #include <QHash>
 
 #include "blitrect.h"
@@ -71,6 +72,9 @@ public:
 
     const QRect& bounds() const { return mTileBounds; }
 
+    /** Restricts subsequent draws to this region (canvas coordinates). Empty = no restriction. */
+    void setClipPath(const QPainterPath& path) { mClipPath = path; }
+
 signals:
     void tileUpdated(TiledBuffer* tiledBuffer, Tile* tile);
     void tileCreated(TiledBuffer* tiledBuffer, Tile* tile);
@@ -84,6 +88,8 @@ private:
     const int UNIFORM_TILE_SIZE = 64;
 
     BlitRect mTileBounds;
+
+    QPainterPath mClipPath;
 
     QHash<TileIndex, Tile*> mTiles;
 };

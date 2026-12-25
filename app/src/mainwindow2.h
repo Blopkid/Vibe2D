@@ -26,13 +26,14 @@ class QActionGroup;
 class Object;
 class Editor;
 class ScribbleArea;
-class BaseDockWidget;
+class BaseDocker;
 class ColorPaletteWidget;
 class OnionSkinWidget;
 class ToolOptionWidget;
 class TimeLine;
 class LayerPanel;
-class ToolBoxDockWidget;
+class BrushPresetsDocker;
+class ToolBoxDocker;
 class PreferencesDialog;
 class PreviewWidget;
 class ColorBox;
@@ -134,7 +135,7 @@ private:
     bool saveObject(QString strFileName);
     void closeDialogs();
 
-    void createDockWidgets();
+    void createDockers();
     void createMenus();
     void replaceUndoRedoActions();
     void setupKeyboardShortcuts();
@@ -171,11 +172,11 @@ private:
     bool tryRecoverProject(const QString recoverPath);
     bool startProjectRecovery(const QString recoverPath);
 
-    // UI: Dock widgets
+    // UI: Dockers
     ColorBox*             mColorBox = nullptr;
     ColorPaletteWidget*   mColorPalette = nullptr;
     ToolOptionWidget*     mToolOptions = nullptr;
-    ToolBoxDockWidget*        mToolBox = nullptr;
+    ToolBoxDocker*        mToolBox = nullptr;
     RecentFileMenu*       mRecentFileMenu = nullptr;
     StartScreen*          mStartScreen = nullptr;
     QStackedWidget*       mPageStack = nullptr;
@@ -186,6 +187,7 @@ private:
     //PreviewWidget*      mPreview = nullptr;
     TimeLine*             mTimeLine = nullptr;
     LayerPanel*           mLayerPanel = nullptr;
+    BrushPresetsDocker* mBrushPresets = nullptr;
     ColorInspector*       mColorInspector = nullptr;
     OnionSkinWidget*      mOnionSkinWidget = nullptr;
 
@@ -198,7 +200,7 @@ private:
     AutosaverByTime* mAutoSaver = nullptr;
 
     ActionCommands* mCommands = nullptr;
-    QList<BaseDockWidget*> mDockWidgets;
+    QList<BaseDocker*> mDockers;
 
     QIcon mStartIcon;
     QIcon mStopIcon;

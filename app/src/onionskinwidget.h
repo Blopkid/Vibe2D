@@ -18,7 +18,7 @@ GNU General Public License for more details.
 #ifndef ONIONSKINWIDGET_H
 #define ONIONSKINWIDGET_H
 
-#include "basedockwidget.h"
+#include "basedocker.h"
 
 namespace Ui
 {
@@ -31,7 +31,7 @@ class QTimer;
 class QToolButton;
 class ViewManager;
 
-class OnionSkinWidget : public BaseDockWidget
+class OnionSkinWidget : public BaseDocker
 {
     Q_OBJECT
 

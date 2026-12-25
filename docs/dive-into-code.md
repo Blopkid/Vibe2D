@@ -49,7 +49,7 @@ Similarly, you can do this with all other menu actions. It will give you a good 
 
 ### Subpanels
 
-MainWindow holds all the subpanels (which are called **Widgets** in Qt's way). `MainWindow2::createDockWidgets()` creats and initialises subpanels. All subpanels have straight forward C++ class names like `Timeline` or `ToolBox`. Simply go to the corresponding cpp file for further details.
+MainWindow holds all the subpanels (which are called **Widgets** in Qt's way). `MainWindow2::createDockers()` creats and initialises subpanels. All subpanels have straight forward C++ class names like `Timeline` or `ToolBox`. Simply go to the corresponding cpp file for further details.
 
 ![Imgur](https://i.imgur.com/ck4aIpA.png)
 

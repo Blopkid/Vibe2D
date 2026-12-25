@@ -22,6 +22,7 @@ GNU General Public License for more details.
 #include <QObject>
 #include <QString>
 #include <QDomElement>
+#include <QColor>
 #include "pencilerror.h"
 
 class KeyFrame;
@@ -80,6 +81,10 @@ public:
     BlendMode blendMode() const { return mBlendMode; }
     /** Camera layers are guides and never take a blend mode, so they always stay Normal. */
     void setBlendMode(BlendMode mode);
+
+    /** Custom color of the layer's track in the timeline. An invalid color means "use the default for the layer type". */
+    QColor trackColor() const { return mTrackColor; }
+    void setTrackColor(const QColor& color) { mTrackColor = color.isValid() ? color : QColor(); }
 
     void switchVisibility() { mVisible = !mVisible; }
 
@@ -214,6 +219,7 @@ private:
     int        mParentId = 0;
     bool       mExpanded = true;
     BlendMode  mBlendMode = BLEND_NORMAL;
+    QColor     mTrackColor;
 
     std::map<int, KeyFrame*, std::greater<int>> mKeyFrames;
 

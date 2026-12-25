@@ -1,6 +1,8 @@
 #include "strokeoptionswidget.h"
 #include "ui_strokeoptionswidget.h"
 
+#include <QHBoxLayout>
+
 #include "editor.h"
 #include "pencilsettings.h"
 #include "basetool.h"
@@ -26,6 +28,42 @@ StrokeOptionsWidget::StrokeOptionsWidget(Editor* editor, QWidget *parent) :
     ui(new Ui::StrokeOptionsWidget)
 {
     ui->setupUi(this);
+
+    // The "pressure" toggles are shown as a pencil icon instead of text.
+    const QList<QCheckBox*> pressureBoxes = {
+        ui->usePressureBox, ui->enginePressureOpacityBox,
+        ui->engineAlwaysFeatherBox, ui->spacingPressureBox };
+    for (QCheckBox* box : pressureBoxes) {
+        box->setText(QString());
+        box->setIcon(QIcon(QStringLiteral(":/icons/general/pressure.svg")));
+        box->setIconSize(QSize(20, 20));
+        box->setAccessibleName(box->toolTip());
+    }
+
+    // Tip type switch goes on top; Anti-Aliasing follows it, above the sliders.
+    mTipTypeWidget = new QWidget;
+    QHBoxLayout* tipLayout = new QHBoxLayout(mTipTypeWidget);
+    tipLayout->setContentsMargins(0, 0, 0, 0);
+    tipLayout->setSpacing(2);
+    mRoundButton = new QPushButton(tr("Round"));
+    mSpecialButton = new QPushButton(tr("Special"));
+    for (QPushButton* button : { mRoundButton, mSpecialButton }) {
+        button->setCheckable(true);
+        button->setToolTip(tr("Tip type of the brush"));
+        tipLayout->addWidget(button);
+    }
+    mTipTypeGroup = new QButtonGroup(this);
+    mTipTypeGroup->setExclusive(true);
+    mTipTypeGroup->addButton(mRoundButton, 0);
+    mTipTypeGroup->addButton(mSpecialButton, 1);
+    connect(mRoundButton, &QPushButton::clicked, this, [this] { onTipTypeSelected(0); });
+    connect(mSpecialButton, &QPushButton::clicked, this, [this] { onTipTypeSelected(1); });
+
+    ui->verticalLayout->insertWidget(0, mTipTypeWidget);
+    ui->verticalLayout->removeWidget(ui->useAABox);
+    ui->verticalLayout->insertWidget(1, ui->useAABox);
+    ui->verticalLayout->removeWidget(ui->separatorAA);
+    ui->verticalLayout->insertWidget(2, ui->separatorAA);
 
     mEditor = editor;
 
@@ -57,6 +95,12 @@ void StrokeOptionsWidget::initUI()
 
     auto featherInfo = p.getInfo(StrokeToolProperties::FEATHER_VALUE);
     ui->featherSlider->init(tr("Hardness"), SpinSlider::LOG, featherInfo.minReal(), featherInfo.maxReal());
+
+    // Sliders create their title grid in init(), so the toggles are placed after it.
+    ui->sizeSlider->addHeaderWidget(ui->usePressureBox);
+    ui->opacitySlider->addHeaderWidget(ui->enginePressureOpacityBox);
+    ui->featherSlider->addHeaderWidget(ui->engineAlwaysFeatherBox);
+    ui->spacingSlider->addHeaderWidget(ui->spacingPressureBox);
 
     mCurrentTool = strokeTool;
 
@@ -305,6 +349,28 @@ void StrokeOptionsWidget::setVisibility(BaseTool* tool)
     ui->fillContourBox->setVisible(tool->isPropertyEnabled(StrokeToolProperties::FILLCONTOUR_ENABLED));
     ui->useBezierBox->setVisible(tool->isPropertyEnabled(PolylineToolProperties::BEZIERPATH_ENABLED));
     ui->useClosedPathBox->setVisible(tool->isPropertyEnabled(PolylineToolProperties::CLOSEDPATH_ENABLED));
+
+    // Brush Tip: the Special tip has no hardness or stabilizer; its own panel holds the tip settings.
+    mTipTypeWidget->setVisible(tool->type() == BRUSH);
+    if (tool->type() == BRUSH) {
+        const int mode = static_cast<StrokeTool*>(tool)->strokeToolProperties().textureMode();
+        const bool special = mode == 1;
+        mRoundButton->setChecked(!special);
+        mSpecialButton->setChecked(special);
+
+        ui->featherSlider->setVisible(!special && tool->isPropertyEnabled(StrokeToolProperties::FEATHER_VALUE));
+        ui->featherSpinBox->setVisible(!special && tool->isPropertyEnabled(StrokeToolProperties::FEATHER_VALUE));
+        ui->separatorHardness->setVisible(!special);
+        ui->stabilizerLabel->setVisible(!special && tool->isPropertyEnabled(StrokeToolProperties::STABILIZATION_VALUE));
+        ui->inpolLevelsCombo->setVisible(!special && tool->isPropertyEnabled(StrokeToolProperties::STABILIZATION_VALUE));
+    }
+}
+
+void StrokeOptionsWidget::onTipTypeSelected(int textureMode)
+{
+    if (!mCurrentTool) { return; }
+    mCurrentTool->setTextureMode(textureMode);
+    setVisibility(mCurrentTool);
 }
 
 void StrokeOptionsWidget::setWidthValue(qreal width)

@@ -4,6 +4,10 @@
 #include "basewidget.h"
 #include "pencildef.h"
 
+#include <QButtonGroup>
+#include <QPushButton>
+#include <QWidget>
+
 class Editor;
 class BaseTool;
 class QCheckBox;
@@ -49,11 +53,18 @@ private:
     void setAlwaysFeatherEnabled(bool enabled);
 
     void setVisibility(BaseTool*);
+    void onTipTypeSelected(int textureMode);
 
 private:
     Ui::StrokeOptionsWidget *ui;
 
     StrokeTool* mCurrentTool = nullptr;
+
+    // Head of the Brush Tip panel: Round (no texture) or Special (texture tip).
+    QWidget* mTipTypeWidget = nullptr;
+    QButtonGroup* mTipTypeGroup = nullptr;
+    QPushButton* mRoundButton = nullptr;
+    QPushButton* mSpecialButton = nullptr;
 
     Editor* mEditor = nullptr;
 

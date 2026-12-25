@@ -23,8 +23,10 @@ GNU General Public License for more details.
 #include "undoredomanager.h"
 
 #include "layer.h"
+#include "selectionmanager.h"
 
 #include <QRectF>
+#include <QPolygonF>
 
 class Layer;
 class SelectionManager;
@@ -41,7 +43,25 @@ public:
     void loadSettings() override;
     QCursor cursor() override;
 
+    /** @brief Selects the sub-tool used to define the selection region. */
+    void setSelectionShape(SelectionShape shape) { mShape = shape; }
+    SelectionShape selectionShape() const { return mShape; }
+
 private:
+    void beginLasso(const QPointF& pos);
+    void updateLasso(const QPointF& pos);
+    void endLasso();
+    QPainterPath buildShapePath() const;
+    bool shapeDragApplies(Layer* currentLayer) const;
+
+    void selectWithWand(const QPointF& pos);
+    QPainterPath wandRegion(const QPointF& pos) const;
+    QPointF snapToEdge(const QPointF& pos) const;
+
+    SelectionShape mShape = SelectionShape::RECTANGLE;
+    QPolygonF mLassoPoints;
+    bool mDrawingLasso = false;
+    bool mWandSelected = false;
 
     void pointerPressEvent(PointerEvent*) override;
     void pointerReleaseEvent(PointerEvent*) override;

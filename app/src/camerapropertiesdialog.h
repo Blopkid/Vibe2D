@@ -19,16 +19,20 @@ GNU General Public License for more details.
 #define CAMERAPROPERTIESDIALOG_H
 
 #include <QDialog>
+#include <QColor>
 
 namespace Ui {
     class CameraPropertiesDialog;
 }
 
+class QPushButton;
+
 class CameraPropertiesDialog : public QDialog
 {
     Q_OBJECT
 public:
-    CameraPropertiesDialog(const QString& name, int width, int height, QWidget* parent = nullptr);
+    CameraPropertiesDialog(const QString& name, int width, int height, QWidget* parent = nullptr,
+                           const QColor& trackColor = QColor(), const QColor& defaultTrackColor = QColor());
     ~CameraPropertiesDialog() override;
     QString getName();
     void setName(const QString& name);
@@ -36,9 +40,20 @@ public:
     void setWidth(int);
     int getHeight();
     void setHeight(int);
+    /** Invalid when the user chose the default track color */
+    QColor getTrackColor() const { return mTrackColor; }
+
+private slots:
+    void chooseColor();
+    void resetColor();
 
 private:
+    void updateColorButton();
+
     Ui::CameraPropertiesDialog* ui = nullptr;
+    QPushButton* mColorButton = nullptr;
+    QColor mTrackColor;
+    QColor mDefaultTrackColor;
 };
 
 #endif // CAMERAPROPERTIESDIALOG_H

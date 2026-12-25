@@ -21,6 +21,7 @@ GNU General Public License for more details.
 
 #include "editor.h"
 #include "layermanager.h"
+#include "selectionmanager.h"
 
 #include "layerbitmap.h"
 
@@ -159,6 +160,13 @@ void BitmapBucket::paint(const QPointF& updatedPoint, std::function<void(BucketS
         return;
     }
     Q_ASSERT(replaceImage != nullptr);
+
+    // With an active selection the fill never leaves it
+    const QPainterPath clip = mEditor->select()->drawingClipPath();
+    if (!clip.isEmpty())
+    {
+        replaceImage->keepOnlyPath(clip);
+    }
 
     state(BucketState::WillFillTarget, mTargetFillToLayerIndex, currentFrameIndex);
 
